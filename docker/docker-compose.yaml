@@ -728,6 +728,8 @@ services:
                -c 'idle_in_transaction_session_timeout=${POSTGRES_IDLE_IN_TRANSACTION_SESSION_TIMEOUT:-0}'
     volumes:
       - ./volumes/db/data:/var/lib/postgresql/data
+    ports:
+      - '${EXPOSE_DB_PORT:-5432}:5432'
     healthcheck:
       test:
         [
